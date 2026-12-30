@@ -37,7 +37,7 @@ class GlastopfFilesTest(unittest.TestCase):
 
         expected_file = {'encoding': 'hex',
                          'content_guess': 'GIF image data, version 89a, 16129 x 16129',
-                         'data': base64.b64decode(encoded).encode('hex'),
+                         'data': base64.b64decode(encoded).hex(),
                          'hashes': {
                              'md5': '755c4f9270db48f51f601638d2c4b4b0',
                              'sha1': '9ed97ccdd683aa8842a5473315e8b45bda168556',

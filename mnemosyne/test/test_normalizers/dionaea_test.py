@@ -69,7 +69,7 @@ class DionaeaTests(unittest.TestCase):
         sut = dionaea_capture.DionaeaCaptures()
         actual = sut.normalize(input_string, 'dionaea.capture', input_time)
 
-        self.assertItemsEqual(expected_relations[0]['session'],
+        self.assertCountEqual(expected_relations[0]['session'],
                               actual[0]['session'])
-        #self.assertItemsEqual(expected_relations[0]['url'],
+        #self.assertCountEqual(expected_relations[0]['url'],
         #                      actual[0]['url'])

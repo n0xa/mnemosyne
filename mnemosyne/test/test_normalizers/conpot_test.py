@@ -62,5 +62,5 @@ class ConpotTest(unittest.TestCase):
         self.assertEqual(expected_output[0]['session']['destination_port'], result[0]['session']['destination_port'])
         self.assertEqual(expected_output[0]['session']['honeypot'], result[0]['session']['honeypot'])
         self.assertEqual(expected_output[0]['session']['protocol'], result[0]['session']['protocol'])
-        self.assertItemsEqual(expected_output[0]['session']['session_modbus']['pdus'],
+        self.assertCountEqual(expected_output[0]['session']['session_modbus']['pdus'],
                               result[0]['session']['session_modbus']['pdus'])

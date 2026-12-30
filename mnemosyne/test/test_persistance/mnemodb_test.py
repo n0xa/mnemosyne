@@ -39,7 +39,7 @@ class MnemodbTests(unittest.TestCase):
         """
         Test correct insertion of raw hpfeed entry into mongodb.
         """
-        sut = mnemodb.MnemoDB(self.dbname)
+        sut = mnemodb.MnemoDB("localhost", 27017, self.dbname)
 
         #ident, channel, payload
         insert_items = [
@@ -76,25 +76,25 @@ class MnemodbTests(unittest.TestCase):
         ]
 
         for item in insert_items:
-            db['hpfeed'].insert(item)
+            db['hpfeed'].insert_one(item)
             #create a few dummy collection that we expect to get dropped
-        db['somecollection1'].insert({'something': 'something'})
-        db['somecollection2'].insert({'something': 'something'})
+        db['somecollection1'].insert_one({'something': 'something'})
+        db['somecollection2'].insert_one({'something': 'something'})
 
-        sut = mnemodb.MnemoDB(self.dbname)
+        sut = mnemodb.MnemoDB("localhost", 27017, self.dbname)
         #This is the function we are testing
         sut.reset_normalized()
 
         #has normalized collections been removed
-        self.assertNotIn('somecollection1', db.collection_names())
-        self.assertNotIn('somecollection2', db.collection_names())
+        self.assertNotIn('somecollection1', db.list_collection_names())
+        self.assertNotIn('somecollection2', db.list_collection_names())
 
         #has all normalized been set to True
-        self.assertEquals(0, db['hpfeed'].find({'normalized': True}).count())
+        self.assertEqual(0, db['hpfeed'].count_documents({'normalized': True}))
         #has last_error attribute been removed
-        self.assertEquals(0, db['hpfeed'].find({'last_error': {'$exists': 1}}).count())
+        self.assertEqual(0, db['hpfeed'].count_documents({'last_error': {'$exists': 1}}))
         #has last_error_timestamp attribute been removed
-        self.assertEquals(0, db['hpfeed'].find({'last_error_timestamp': {'$exists': 1}}).count())
+        self.assertEqual(0, db['hpfeed'].count_documents({'last_error_timestamp': {'$exists': 1}}))
 
 
 
@@ -102,7 +102,7 @@ class MnemodbTests(unittest.TestCase):
         """
         Test insertion into the dorks collection.
         """
-        sut = mnemodb.MnemoDB(self.dbname)
+        sut = mnemodb.MnemoDB("localhost", 27017, self.dbname)
 
         insert_items = [
             {'dork':
@@ -118,7 +118,7 @@ class MnemodbTests(unittest.TestCase):
         db = MongoClient('localhost', 27017)[self.dbname]
 
         #we expect two entries in the database
-        db_entries = db['dork'].find().count()
+        db_entries = db['dork'].estimated_document_count()
         self.assertEqual(2, db_entries)
 
         result_one = db['dork'].find_one({'content': '/somedork.php'})
@@ -150,9 +150,9 @@ class MnemodbTests(unittest.TestCase):
         db = MongoClient('localhost', 27017)[self.dbname]
 
         for item in insert_items:
-            db['hpfeed'].insert(item)
+            db['hpfeed'].insert_one(item)
 
-        sut = mnemodb.MnemoDB(self.dbname)
+        sut = mnemodb.MnemoDB("localhost", 27017, self.dbname)
         #set a single item in error state
         dt = datetime.now()
         sut.hpfeed_set_errors([ {'_id': o,
@@ -176,14 +176,14 @@ class MnemodbTests(unittest.TestCase):
 
         db = MongoClient('localhost', 27017)[self.dbname]
 
-        db['hpfeed'].insert( {'_id': o,
+        db['hpfeed'].insert_one( {'_id': o,
                               'channel': 'channel3', 'ident': 'ident3',
                               'payload': 'payload3', 'timestamp': datetime.utcnow(),
                               'normalized': False,
                               'last_error': 'Some error',
                               'last_error_timestamp': datetime.now()})
 
-        sut = mnemodb.MnemoDB(self.dbname)
+        sut = mnemodb.MnemoDB("localhost", 27017, self.dbname)
 
         #insert dummy url entry
         sut.insert_normalized([{'url': {'url': '/dummy/url'}}], o)

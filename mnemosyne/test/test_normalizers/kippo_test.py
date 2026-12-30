@@ -59,7 +59,7 @@ class KippoTests(unittest.TestCase):
         #test if we got the correct amount of root (document) items
         self.assertEqual(len(expected_output), len(result))
 
-        self.assertItemsEqual(expected_output[0]['session'], result[0]['session'])
-        self.assertItemsEqual(expected_output[0]['session']['session_ssh'], result[0]['session']['session_ssh'])
-        self.assertItemsEqual(expected_output[0]['session']['auth_attempts'], result[0]['session']['auth_attempts'])
-        self.assertItemsEqual(expected_output[0]['session']['attachments'], result[0]['session']['attachments'])
+        self.assertCountEqual(expected_output[0]['session'], result[0]['session'])
+        self.assertCountEqual(expected_output[0]['session']['session_ssh'], result[0]['session']['session_ssh'])
+        self.assertCountEqual(expected_output[0]['session']['auth_attempts'], result[0]['session']['auth_attempts'])
+        self.assertCountEqual(expected_output[0]['session']['attachments'], result[0]['session']['attachments'])
