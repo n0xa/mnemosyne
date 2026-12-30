@@ -28,7 +28,7 @@ class DionaeaBinary(BaseNormalizer):
     channels = ('mwbinary.dionaea.sensorunique',)
 
     def normalize(self, data, channel, submission_timestamp, ignore_rfc1918=True):
-        decoded = data.decode('hex')
+        decoded = bytes.fromhex(data)
         hashes = super(DionaeaBinary, self).generate_checksum_list(decoded)
         file_ = {
             'encoding': 'hex',

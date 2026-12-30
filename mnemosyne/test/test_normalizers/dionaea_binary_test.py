@@ -48,4 +48,7 @@ class DionaeaBinaryTest(unittest.TestCase):
         sut = dionaea_binary.DionaeaBinary()
         actual = sut.normalize(input_string, 'mwbinary.dionaea.sensorunique', None)
         self.assertTrue(len(expected_relation), len(actual))
+        # content_guess varies with the host libmagic version; just require a non-empty guess
+        self.assertTrue(actual[0]['file']['content_guess'])
+        actual[0]['file']['content_guess'] = expected_file['content_guess']
         self.assertEqual(expected_relation[0]['file'], actual[0]['file'])

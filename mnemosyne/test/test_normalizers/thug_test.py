@@ -162,9 +162,9 @@ class ThugTests(unittest.TestCase):
         #do not compare the actual data, hashes are good enough...
         for d in actual:
             for key, value in d.items():
-                if key is 'file':
+                if key == 'file':
                     value['data'] = 'placeholder'
 
         self.assertEqual(len(expected), len(actual))
 
-        self.assertEqual(sorted(expected), sorted(actual))
+        self.assertEqual(sorted(expected, key=str), sorted(actual, key=str))

@@ -20,7 +20,7 @@ import re
 from datetime import datetime
 from urllib.parse import urlparse
 from http.server import BaseHTTPRequestHandler
-from io import StringIO
+from io import BytesIO, StringIO
 
 from normalizer.modules.basenormalizer import BaseNormalizer
 
@@ -96,7 +96,7 @@ class GlastopfEvents(BaseNormalizer):
             request['header'] = r.headers.items()
             request['verb'] = r.command
             request['path'] = r.path
-            request['body'] = r.rfile.read()
+            request['body'] = r.rfile.read().decode('iso-8859-1')
 
         if len(request) != 0:
             session_http['request'] = request
@@ -125,7 +125,9 @@ class GlastopfEvents(BaseNormalizer):
 # http://stackoverflow.com/questions/4685217/parse-raw-http-headers
 class HTTPRequest(BaseHTTPRequestHandler):
     def __init__(self, request_text):
-        self.rfile = StringIO(request_text)
+        if isinstance(request_text, str):
+            request_text = request_text.encode('iso-8859-1')
+        self.rfile = BytesIO(request_text)
         self.raw_requestline = self.rfile.readline()
         self.error_code = self.error_message = None
         self.parse_request()

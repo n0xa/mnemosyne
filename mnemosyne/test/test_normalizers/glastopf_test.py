@@ -35,7 +35,7 @@ class GlastopfTests(unittest.TestCase):
 
         request = {
             'host': 'www.something.com',
-            'header': '{"Accept-Language": "en-US", "Accept-Encoding": "gzip", "Host": "www.something.com", "Accept": "*/*", "User-Agent": "Mozilla/5.0 (compatible; Baiduspider/2.0; +http://www.baidu.com/search/spider.html)", "Connection": "close"}',
+            'header': '{"Accept-Language": "en-US", "Accept-Encoding": "gzip", "Connection": "close", "Accept": "*/*", "User-Agent": "Mozilla/5.0 (compatible; Baiduspider/2.0; +http://www.baidu.com/search/spider.html)", "Host": "www.something.com"}',
             'body': '',
             'verb': 'GET',
             'url': 'http://www.something.com/someURL?a=b', }
@@ -78,7 +78,7 @@ class GlastopfTests(unittest.TestCase):
 
         request = {
             'host': 'woopa.mil',
-            'header': [('host', 'woopa.mil'), ('accept-encoding', 'identity')],
+            'header': [('Accept-Encoding', 'identity'), ('Host', 'woopa.mil')],
             'body': 'Muhaha',
             'verb': 'GET',
             'path': '/robots.txt', }
@@ -86,7 +86,7 @@ class GlastopfTests(unittest.TestCase):
         session_http = {'request': request}
 
         expected_session = {
-            'timestamp': datetime(2013, 6, 9, 06, 06, 20),
+            'timestamp': datetime(2013, 6, 9, 6, 6, 20),
             'source_ip': '1.2.3.4',
             'source_port': 50781,
             'destination_port': 80,
@@ -118,7 +118,7 @@ class GlastopfTests(unittest.TestCase):
 
         sut = glastopf_events.GlastopfEvents()
         request = {
-            'header': [('accept', '*/*')],
+            'header': [('Accept', '*/*')],
             'body': '',
             'verb': 'GET',
             'path': '/', }
