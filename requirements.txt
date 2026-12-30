@@ -1,5 +1,5 @@
-pymongo==4.17.0
-gevent==26.5.0
+pymongo==4.20.3
+gevent==26.9.0
 python-magic==0.4.27
 pytest==9.1.0
 pytest-gevent==1.1.0
