@@ -38,7 +38,7 @@ class GlastopfFiles(BaseNormalizer):
         file_ = {
             'encoding': 'hex',
             'content_guess': magic.from_buffer(decoded) if HAS_MAGIC else 'unknown',
-            'data': decoded.encode('hex'),
+            'data': decoded.hex(),
             'hashes': hashes
         }
 

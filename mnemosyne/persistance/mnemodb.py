@@ -40,7 +40,7 @@ class MnemoDB(object):
         self.create_index(indexttl)
         self.compact_database()
 
-    def create_index(self, indexttl):
+    def create_index(self, indexttl=False):
         self.db.hpfeed.create_index([('normalized', 1), ('last_error', 1)], unique=False, background=True)
         self.db.url.create_index('url', unique=True, background=True)
         self.db.url.create_index('extractions.hashes.md5', unique=False, background=True)

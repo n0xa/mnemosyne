@@ -53,13 +53,14 @@ class ThugEvents(BaseNormalizer):
                 for snippet in code_snippets:
                     language = snippet.attrib['language']
                     source = snippet.find('./{http://maec.mitre.org/XMLSchema/maec-core-1}Code_Segment').text
+                    source_bytes = source.encode('utf-8')
 
-                    hashes = super(ThugEvents, self).generate_checksum_list(source)
+                    hashes = super(ThugEvents, self).generate_checksum_list(source_bytes)
 
                     file_ = {
                         'encoding': 'hex',
                         'content_guess': language,
-                        'data': source.encode('hex'),
+                        'data': source_bytes.hex(),
                         'hashes': hashes
                     }
 
