@@ -23,10 +23,13 @@ RUN python3 -m venv /opt/venv
 ENV PATH="/opt/venv/bin:$PATH"
 
 COPY requirements.txt /opt/requirements.txt
-# Install hpfeeds3 from GitHub to get add_user module
+# Install hpfeeds3 from GitHub to get add_user module.
+# Pinned to tag v2.2.5 for reproducible builds (unpinned git+https tracks
+# hpfeeds3 master and is not reproducible). Move to @v2.3.0 when hpfeeds3
+# tags v2.3.0.
 RUN pip install --upgrade pip setuptools wheel \
   && pip install -r /opt/requirements.txt \
-  && pip install git+https://github.com/n0xa/hpfeeds3.git
+  && pip install git+https://github.com/n0xa/hpfeeds3.git@v2.2.5
 
 COPY mnemosyne /opt/mnemosyne
 COPY scripts /opt/scripts
